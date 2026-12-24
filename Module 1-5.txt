@@ -1,0 +1,34 @@
+_______________________________________HQ-RTR__________________________________________
+
+mkdir -p /etc/net/ifaces/gre1
+vim /etc/net/ifaces/gre1/options
+
+ TYPE=iptun
+ TUNTYPE=gre
+ TUNLOCAL=172.16.1.10
+ TUNREMOTE=172.16.2.10
+ TUNOPTIONS='ttl 64'
+ HOST=enp7s1
+
+
+echo '192.168.5.1/30' > /etc/net/ifaces/gre1/ipv4address
+modprobe gre
+systemctl restart network
+
+_______________________________________BR-RTR__________________________________________
+
+mkdir -p /etc/net/ifaces/gre1
+vim /etc/net/ifaces/gre1/options
+
+ TYPE=iptun
+ TUNTYPE=gre
+ TUNLOCAL=172.16.2.10
+ TUNREMOTE=172.16.1.10
+ TUNOPTIONS='ttl 64'
+ HOST=enp7s1
+
+echo '192.168.5.2/30' > /etc/net/ifaces/gre1/ipv4address
+modprobe gre
+systemctl restart network
+
+

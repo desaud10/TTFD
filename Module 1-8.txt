@@ -1,0 +1,17 @@
+#___________________________________HQ-RTR+BR-RTR_______________________________________
+
+apt-get update && apt-get install iptables -y
+
+iptables -t nat -A POSTROUTING -o enp7s1 -s 0/0 -j MASQUERADE
+iptables-save > /etc/sysconfig/iptables
+systemctl enable --now iptables network && systemctl restart network iptables
+
+
+#________________________________HQ-SRV+BR-SRV+HQ-CLI__________________________________
+
+echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+hq-srv(vlan100) hq-sli(vlan200) {HARDWARE PROXMOX}
+ping -c3 8.8.8.8
+ping -c3 ya.ru
+
+

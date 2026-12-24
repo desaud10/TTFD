@@ -1,0 +1,20 @@
+#___________________________________HQ-RTR+BR-RTR_______________________________________
+
+useradd net_admin
+echo 'net_admin:P@ssw0rd' | chpasswd
+apt-get update && apt-get install sudo -y
+visudo
+убрать # (same thing password)
+usermod -aG wheel net_admin
+
+#___________________________________HQ-SRV+BR-SRV__________________________________
+
+useradd sshuser -u 2026
+echo -e 'sshuser:P@ssw0rd' | chpasswd
+visudo
+убрать # (same thing password)
+gpasswd -a "sshuser" wheel
+id sshuser
+# Если есть: ...,10(wheel); Тогда пользователь может использовать sudo
+
+

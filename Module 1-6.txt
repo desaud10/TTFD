@@ -1,0 +1,10 @@
+##________________________________HQ-RTR+BR-RTR+ISP_____________________________________
+
+apt-get update && apt-get reinstall tzdata -y
+timedatectl set-timezone Asia/Yekaterinburg
+
+#________________________________HQ-SRV+HQ-CLI+BR-SRV__________________________________
+
+timedatectl set-timezone Asia/Yekaterinburg
+
+

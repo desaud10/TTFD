@@ -1,0 +1,75 @@
+#_______________________________________HQ-RTR__________________________________________
+hostnamectl hostname hq-rtr.au-team.irpo; exec bash
+sed -i "s/^HOSTNAME=.*/HOSTNAME=hq-rtr.au-team.irpo/" /etc/sysconfig/network
+
+mkdir -p /etc/net/ifaces/enp7s2
+mkdir -p /etc/net/ifaces/vlan100
+mkdir -p /etc/net/ifaces/vlan200
+mkdir -p /etc/net/ifaces/vlan999
+
+echo TYPE=eth > /etc/net/ifaces/enp7s1/options
+echo TYPE=eth > /etc/net/ifaces/enp7s2/options
+
+vim /etc/net/ifaces/vlan100/options
+
+TYPE=vlan
+HOST=enp7s2
+VID=100
+
+cp /etc/net/ifaces/vlan100/options /etc/net/ifaces/vlan200/options
+cp /etc/net/ifaces/vlan100/options /etc/net/ifaces/vlan999/options
+vim /etc/net/ifaces/vlan200/options
+
+TYPE=vlan
+HOST=enp7s2
+VID=200
+
+vim /etc/net/ifaces/vlan999/options
+
+TYPE=vlan
+HOST=enp7s2
+VID=999
+
+echo 192.168.100.1/27 > /etc/net/ifaces/vlan100/ipv4address
+echo 192.168.200.1/24 > /etc/net/ifaces/vlan200/ipv4address
+echo 192.168.99.1/29 > /etc/net/ifaces/vlan999/ipv4address
+echo 172.16.1.2/28 > /etc/net/ifaces/enp7s1/ipv4address
+echo default via 172.16.1.1 > /etc/net/ifaces/enp7s1/ipv4route
+systemctl restart network
+
+#_______________________________________HQ-SRV__________________________________________
+hostnamectl hostname hq-srv.au-team.irpo; exec bash
+sed -i "s/^HOSTNAME=.*/HOSTNAME=hq-srv.au-team.irpo/" /etc/sysconfig/network
+
+echo TYPE=eth > /etc/net/ifaces/enp7s1/options
+echo 192.168.100.2/27 > /etc/net/ifaces/enp7s1/ipv4address
+echo default via 192.168.100.1 > /etc/net/ifaces/enp7s1/ipv4route
+systemctl restart network
+
+#_______________________________________HQ-CLI__________________________________________
+
+echo TYPE=eth > /etc/net/ifaces/enp7s1/options
+echo 192.168.200.2/24 > /etc/net/ifaces/enp7s1/ipv4address
+echo default via 192.168.200.1 > /etc/net/ifaces/enp7s1/ipv4route
+hostnamectl hostname hq-cli.au-team.irpo;
+sed -i "s/^HOSTNAME=.*/HOSTNAME=hq-cli.au-team.irpo/" /etc/sysconfig/network
+reboot
+
+#_______________________________________BR-RTR__________________________________________
+hostnamectl hostname br-rtr.au-team.irpo
+sed -i "s/^HOSTNAME=.*/HOSTNAME=br-rtr.au-team.irpo/" /etc/sysconfig/network
+mkdir /etc/net/ifaces/enp7s2
+echo TYPE=eth > /etc/net/ifaces/enp7s1/options
+echo TYPE=eth > /etc/net/ifaces/enp7s2/options
+echo 172.16.2.2/28 > /etc/net/ifaces/enp7s1/ipv4address
+echo default via 172.16.2.1 > /etc/net/ifaces/enp7s1/ipv4route
+echo 192.168.0.1/28 > /etc/net/ifaces/enp7s2/ipv4address
+systemctl restart network; exec bash
+
+#_______________________________________BR-SRV__________________________________________
+hostnamectl hostname br-srv.au-team.irpo; exec bash
+sed -i "s/^HOSTNAME=.*/HOSTNAME=br-srv.au-team.irpo/" /etc/sysconfig/network
+echo TYPE=eth > /etc/net/ifaces/enp7s1/options
+echo 192.168.0.2/28 > /etc/net/ifaces/enp7s1/ipv4address
+echo default via 192.168.0.1 > /etc/net/ifaces/enp7s1/ipv4route
+systemctl restart network
