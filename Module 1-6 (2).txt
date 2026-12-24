@@ -1,0 +1,10 @@
+#___________________________________HQ-SRV+BR-SRV_______________________________________
+
+vim /etc/openssh/sshd_config
+	Port 2026 (# убрать)
+	MaxAuthTries 2 (# убрать)
+	Banner /root/banner (# убрать)
+	строка: AllowUsers sshuser (пробел вниз) {над #allowGroups wheel users}
+vim banner
+	Authorized Access Only
+systemctl restart sshd
